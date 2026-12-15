@@ -117,6 +117,8 @@
     }
     renderHeader();
     renderCharts();
+    // Los enlaces a talento compartido llevan el negocio elegido
+    document.querySelectorAll("[data-talento-link]").forEach(function (a) { a.href = "talento.html?empresa=" + encodeURIComponent(key); });
   }
 
   dsBtns.forEach(function (btn) {
