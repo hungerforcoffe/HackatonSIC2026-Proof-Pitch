@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soy joven, busco trabajo | Impulso Pyme</title>
+  <meta name="description" content="Prototipo: crea tu perfil, marca tus horarios y trabaja de forma remota para varias pymes a la vez.">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="./"><img src="assets/img/logo.svg" alt=""> Impulso Pyme</a>
+      <nav class="nav" aria-label="Principal">
+        <a href="./">Inicio</a>
+        <a class="btn btn-ghost btn-sm" href="empresa.html">Soy pyme</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="container" style="padding-bottom:4rem">
+    <div class="demo-head">
+      <span class="eyebrow">Soy joven · busco trabajo</span>
+      <h1 style="font-size:clamp(1.6rem,4vw,2.4rem)">Arma una jornada completa trabajando para varias pymes</h1>
+      <p class="lead" style="font-size:1.05rem">Publica tu perfil y tus horarios. Cada pyme toma las horas que necesita y entre todas completan tu sueldo. Todo remoto y sin pedir años de experiencia.</p>
+      <p class="proto-banner"><strong>Prototipo visual:</strong> esta sección todavía no guarda ni envía datos. Sirve para mostrar cómo se vería la experiencia del joven.</p>
+    </div>
+
+    <div class="detail-grid">
+      <form class="card" id="form" novalidate>
+        <h2 style="font-size:1.2rem">1. Tus datos</h2>
+        <div class="grid grid-2" style="gap:0 1rem">
+          <div class="field"><label for="f-nombre">Nombre</label><input id="f-nombre" value="Antonia Silva" autocomplete="off"></div>
+          <div class="field"><label for="f-edad">Edad</label><input id="f-edad" type="number" min="18" max="29" value="20"></div>
+          <div class="field"><label for="f-comuna">Comuna</label><input id="f-comuna" value="San Antonio"></div>
+          <div class="field"><label for="f-estudio">Estudios</label><input id="f-estudio" value="Estudiante de Técnico en Marketing"></div>
+        </div>
+
+        <h2 style="font-size:1.2rem;margin-top:.5rem">2. Lo que sabes hacer</h2>
+        <div class="chips" id="f-skills" role="group" aria-label="Habilidades">
+          <button type="button" class="chip-toggle" aria-pressed="true">WhatsApp Business</button>
+          <button type="button" class="chip-toggle" aria-pressed="true">Instagram</button>
+          <button type="button" class="chip-toggle" aria-pressed="false">Canva</button>
+          <button type="button" class="chip-toggle" aria-pressed="false">Google Sheets</button>
+          <button type="button" class="chip-toggle" aria-pressed="false">Edición de video</button>
+          <button type="button" class="chip-toggle" aria-pressed="true">Atención al cliente</button>
+          <button type="button" class="chip-toggle" aria-pressed="false">Tienda online</button>
+          <button type="button" class="chip-toggle" aria-pressed="false">Catálogo de productos</button>
+        </div>
+
+        <h2 style="font-size:1.2rem;margin-top:1.4rem">3. Cuándo puedes trabajar</h2>
+        <div class="control" style="margin-bottom:.8rem">
+          <label for="f-horas">Horas por semana que quieres trabajar <output id="o-horas" for="f-horas">24 h</output></label>
+          <input type="range" id="f-horas" min="8" max="40" step="2" value="24">
+        </div>
+        <p class="small muted" style="margin:0 0 .4rem">Marca los bloques en que estás disponible:</p>
+        <div class="sched-wrap" id="f-horario"></div>
+
+        <div class="toolbar" style="margin-top:1.4rem">
+          <button class="btn btn-primary" type="submit">Publicar mi perfil</button>
+          <span class="small muted">Prototipo: no se envía nada.</span>
+        </div>
+      </form>
+
+      <aside class="grid" style="gap:1rem;position:sticky;top:80px">
+        <h2 style="font-size:1.1rem;margin:0">Así te verán las pymes</h2>
+        <article class="card profile-card" aria-live="polite">
+          <div class="profile-top"><div class="avatar" aria-hidden="true" id="p-ini">AS</div><div><h3 id="p-nombre">Antonia Silva, 20</h3><div class="small muted" id="p-comuna">San Antonio · 100% remoto</div></div></div>
+          <p class="small" style="margin:0" id="p-estudio"></p>
+          <div class="chips" id="p-skills"></div>
+          <div class="coverage" aria-hidden="true"><span style="width:0%;background:var(--c-primary)"></span></div>
+          <div class="coverage-legend"><span id="p-horas">0 / 24 h/sem comprometidas</span><span>0 empresas</span></div>
+          <div class="small muted" id="p-bloques"></div>
+        </article>
+        <div class="card" style="box-shadow:none;background:var(--c-bg-alt)">
+          <h3 style="font-size:1rem">¿Cómo funciona para ti?</h3>
+          <ul class="list-check small">
+            <li>Una panadería puede tomar tus mañanas y una pizzería tus tardes.</li>
+            <li>Ves qué empresas se suman y hasta cuándo te contratan.</li>
+            <li>Trabajas desde tu casa: chats, redes, catálogos y planillas.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div><strong style="color:#fff">Impulso Pyme</strong>: Hackatón Samsung Innovation Campus 2026</div>
+      <div><a href="talento.html">Ver cómo las pymes comparten talento</a></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/talento-data.js"></script>
+  <script>
+    // Solo maqueta: actualiza la vista previa en pantalla, no guarda ni envía datos.
+    (function () {
+      var T = window.TALENTO, $ = function (id) { return document.getElementById(id); };
+      var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+      var disp = {};
+      [0, 1, 2, 3, 4].forEach(function (d) { disp[d + "-1"] = disp[d + "-2"] = disp[d + "-5"] = true; });
+
+      function grid() {
+        var h = '<table class="sched"><thead><tr><th scope="col"><span class="sr-only">Bloque</span></th>' + T.DIAS.map(function (d) { return '<th scope="col">' + d + "</th>"; }).join("") + "</tr></thead><tbody>";
+        T.BLOQUES.forEach(function (b, bi) {
+          h += '<tr><th scope="row">' + b + "</th>";
+          T.DIAS.forEach(function (d, di) {
+            var c = di + "-" + bi, on = !!disp[c];
+            h += '<td><button type="button" class="slot ' + (on ? "mine" : "free") + '" data-c="' + c + '" aria-pressed="' + on + '" aria-label="' + T.DIAS_LARGO[di] + " " + b + '">' + (on ? "✓" : "") + "</button></td>";
+          });
+          h += "</tr>";
+        });
+        $("f-horario").innerHTML = h + "</tbody></table>";
+      }
+
+      function preview() {
+        var n = $("f-nombre").value.trim() || "Tu nombre";
+        $("p-ini").textContent = n.split(/\s+/).map(function (p) { return p[0]; }).join("").slice(0, 2).toUpperCase();
+        $("p-nombre").textContent = n + ", " + ($("f-edad").value || "–");
+        $("p-comuna").textContent = ($("f-comuna").value || "Tu comuna") + " · 100% remoto";
+        $("p-estudio").textContent = $("f-estudio").value;
+        $("p-skills").innerHTML = Array.prototype.slice.call(document.querySelectorAll('#f-skills [aria-pressed="true"]'))
+          .map(function (b) { return '<span class="chip">' + esc(b.textContent) + "</span>"; }).join("") || '<span class="small muted">Elige tus habilidades</span>';
+        var hs = +$("f-horas").value, bloques = Object.keys(disp).length;
+        $("o-horas").textContent = hs + " h";
+        $("p-horas").textContent = "0 / " + hs + " h/sem comprometidas";
+        $("p-bloques").textContent = bloques * T.HORAS_BLOQUE + " h/sem disponibles en tu horario" + (bloques * T.HORAS_BLOQUE < hs ? " (marca más bloques para llegar a " + hs + " h)" : "");
+      }
+
+      var tt;
+      function toast(m) { var t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(function () { t.hidden = true; }, 3500); }
+
+      $("form").addEventListener("input", preview);
+      $("form").addEventListener("click", function (e) {
+        var b = e.target.closest(".chip-toggle,[data-c]");
+        if (!b) return;
+        if (b.dataset.c) { if (disp[b.dataset.c]) delete disp[b.dataset.c]; else disp[b.dataset.c] = true; grid(); }
+        else b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+        preview();
+      });
+      $("form").addEventListener("submit", function (e) { e.preventDefault(); toast("Prototipo: publicar perfiles todavía no está disponible."); });
+      grid(); preview();
+    })();
+  </script>
+</body>
+</html>

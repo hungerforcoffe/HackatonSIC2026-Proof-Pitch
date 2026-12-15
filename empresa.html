@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elige tu negocio | Impulso Pyme</title>
+  <meta name="description" content="Elige el tipo de negocio para ver su diagnóstico de ventas y el talento joven recomendado.">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="./"><img src="assets/img/logo.svg" alt=""> Impulso Pyme</a>
+      <nav class="nav" aria-label="Principal">
+        <a href="./">Inicio</a>
+        <a class="btn btn-ghost btn-sm" href="talento.html">Talento compartido</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="container" style="padding-bottom:4rem">
+    <div class="demo-head">
+      <span class="eyebrow">Pyme · empresa · startup</span>
+      <h1 style="font-size:clamp(1.6rem,4vw,2.4rem)">¿Qué tipo de negocio tienes?</h1>
+      <p class="lead" style="font-size:1.05rem">Elige uno de los casos de ejemplo. Analizamos sus ventas, encontramos dónde pierde clientes y te mostramos qué talento joven necesita y cuánto le conviene contratar.</p>
+    </div>
+
+    <div class="grid grid-3" id="negocios">
+      <!-- Se rellena con assets/js/data.js; si no carga, quedan estos enlaces -->
+      <a class="card biz-card" href="demo.html?dataset=panaderia"><span class="biz-emoji">🥐</span><h2 style="font-size:1.2rem;margin:0">Panadería</h2></a>
+      <a class="card biz-card" href="demo.html?dataset=pizzeria"><span class="biz-emoji">🍕</span><h2 style="font-size:1.2rem;margin:0">Pizzería</h2></a>
+      <a class="card biz-card" href="demo.html?dataset=tienda_regalos"><span class="biz-emoji">🎁</span><h2 style="font-size:1.2rem;margin:0">Tienda de Regalos y Decoración</h2></a>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:none;background:var(--c-bg-alt)">
+      <div>
+        <h2 style="font-size:1.1rem;margin:0 0 .2rem">¿Tienes tus propias ventas?</h2>
+        <p class="muted small" style="margin:0">Subir tu CSV de boletas está disponible en la app completa (Streamlit). En esta versión web usamos los 3 casos de ejemplo.</p>
+      </div>
+      <button class="btn btn-ghost btn-sm" type="button" disabled title="Próximamente en la versión web">Subir mi CSV (próximamente)</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div><strong style="color:#fff">Impulso Pyme</strong>: Hackatón Samsung Innovation Campus 2026</div>
+      <div><a href="joven.html">¿Eres joven y buscas trabajo?</a></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/sim.js"></script>
+  <script>
+    (function () {
+      var DS = window.IMPULSO_DATASETS, S = window.ImpulsoSim;
+      if (!DS || !S) return;
+      var emoji = { panaderia: "🥐", pizzeria: "🍕", tienda_regalos: "🎁" };
+      var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+      document.getElementById("negocios").innerHTML = Object.keys(DS).map(function (k) {
+        var d = DS[k], m = d.meta || {}, kp = d.kpis;
+        return '<a class="card biz-card" href="demo.html?dataset=' + encodeURIComponent(k) + '">' +
+          '<span class="biz-emoji" aria-hidden="true">' + (emoji[k] || "🏪") + "</span>" +
+          '<h2 style="font-size:1.2rem;margin:0">' + esc(m.nombre || k) + "</h2>" +
+          "<dl><dt>Boletas</dt><dd>" + S.fmt(kp.boletas_totales, "int") + "</dd>" +
+          "<dt>Periodo</dt><dd>" + esc(m.rango_texto || "") + "</dd>" +
+          "<dt>Venta mensual</dt><dd>" + S.clp(kp.ventas_mensuales_prom) + "</dd>" +
+          "<dt>Horario crítico</dt><dd>" + esc(m.franja_peak || "") + "</dd>" +
+          "<dt>Sin responder</dt><dd>" + S.fmt(kp.tasa_sin_respuesta_pct, "pct") + "</dd></dl>" +
+          '<span class="role-go" style="font-weight:700;color:var(--c-primary);margin-top:auto">Ver análisis →</span></a>';
+      }).join("");
+    })();
+  </script>
+</body>
+</html>

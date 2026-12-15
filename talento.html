@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talento compartido | Impulso Pyme</title>
+  <meta name="description" content="Contrata a una persona joven solo por las horas que tu pyme necesita y comparte su jornada con otras pymes. Trabajo remoto.">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="./"><img src="assets/img/logo.svg" alt=""> Impulso Pyme</a>
+      <nav class="nav" aria-label="Principal">
+        <a href="./">Inicio</a>
+        <a href="empresa.html">Cambiar negocio</a>
+        <a class="btn btn-ghost btn-sm" id="link-analisis" href="demo.html">Ver análisis</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="container">
+    <div class="demo-head">
+      <span class="eyebrow">Talento joven compartido · prototipo</span>
+      <h1 style="font-size:clamp(1.6rem,4vw,2.4rem)">Un sueldo completo, pagado entre varias pymes</h1>
+      <p class="lead" style="font-size:1.05rem">Las pymes y startups tienen poco presupuesto y poco espacio. Aquí contratas solo las horas que necesitas en tu horario crítico, y otras pymes completan la jornada de la misma persona en <em>sus</em> horarios. <strong>Por ahora, solo trabajos remotos en línea.</strong></p>
+      <ol class="steps-inline">
+        <li>Elige un perfil joven</li>
+        <li>Marca las horas que necesitas</li>
+        <li>Otras pymes se suman y completan su jornada</li>
+      </ol>
+
+      <div class="dataset-bar" role="group" aria-label="Empresa con la que estás navegando">
+        <span class="dataset-bar-label">Estás como:</span>
+        <button class="ds-btn" type="button" data-empresa="panaderia" aria-pressed="true">🥐 Panadería</button>
+        <button class="ds-btn" type="button" data-empresa="pizzeria" aria-pressed="false">🍕 Pizzería</button>
+        <button class="ds-btn" type="button" data-empresa="tienda_regalos" aria-pressed="false">🎁 Tienda de Regalos</button>
+      </div>
+      <p class="small muted" style="margin:.2rem 0 0">Cambia de empresa para ver cómo otra pyme se suma a lo que propusiste.</p>
+    </div>
+
+    <section class="grid grid-3" id="mi-empresa" aria-label="Resumen de tu empresa" style="padding:0 0 2rem"></section>
+
+    <section style="padding:0 0 2rem" aria-labelledby="h-ofertas">
+      <h2 id="h-ofertas" style="font-size:1.35rem">Contrataciones abiertas de otras empresas</h2>
+      <p class="muted small">Estas empresas ya reservaron horas de una persona joven. Puedes sumarte con tus propios horarios.</p>
+      <div class="grid grid-cards" id="ofertas"></div>
+    </section>
+
+    <section style="padding:0 0 2rem" aria-labelledby="h-perfiles">
+      <h2 id="h-perfiles" style="font-size:1.35rem">Perfiles jóvenes disponibles</h2>
+      <p class="muted small">Ordenados según tu análisis: <span class="chip match">en verde</span> las habilidades que tu negocio necesita. La barra muestra cuántas horas de su semana ya tomaron otras empresas.</p>
+      <div class="grid grid-cards" id="perfiles"></div>
+    </section>
+
+    <section id="detalle" class="card" hidden style="padding:1.5rem;margin-bottom:3rem;scroll-margin-top:80px" aria-labelledby="det-titulo">
+      <div class="toolbar" style="justify-content:space-between;margin-bottom:.4rem">
+        <h2 id="det-titulo" style="font-size:1.3rem;margin:0"></h2>
+        <button class="btn btn-ghost btn-sm" type="button" id="btn-cerrar">Cerrar</button>
+      </div>
+      <p class="small muted" id="det-sub"></p>
+      <div class="detail-grid">
+        <div>
+          <div class="toolbar" style="margin-bottom:.6rem">
+            <button class="btn btn-ghost btn-sm" type="button" id="btn-sugerir">✨ Sugerir horas en mi horario peak</button>
+          </div>
+          <div class="sched-wrap" id="det-horario"></div>
+          <div class="sched-legend">
+            <span><i style="border:1.5px dashed #cbd5e1;background:#fff"></i>Libre (clic para tomar)</span>
+            <span><i style="border-color:var(--c-accent);background:#fffbeb"></i>Libre en tu horario peak</span>
+            <span><i style="background:var(--c-primary)"></i>Tus horas</span>
+            <span><i style="background:#0d9488"></i>Tomado por otra empresa</span>
+            <span><i style="background:repeating-linear-gradient(45deg,#f8fafc,#f8fafc 3px,#e2e8f0 3px,#e2e8f0 6px)"></i>No disponible</span>
+          </div>
+        </div>
+        <div class="grid" style="gap:1rem">
+          <div class="kpi">
+            <div class="label">Tus horas</div>
+            <div class="value" id="det-mias">0 h/sem</div>
+            <div class="label" style="margin-top:.6rem">Tu costo mensual estimado</div>
+            <div class="value ok" id="det-costo">$0</div>
+            <div class="delta" id="det-ahorro"></div>
+            <div class="control" style="margin-top:.8rem">
+              <label for="det-hasta">Dispuesto a contratar hasta</label>
+              <select id="det-hasta"></select>
+            </div>
+            <div class="toolbar" style="margin-top:.8rem">
+              <button class="btn btn-primary btn-sm" type="button" id="btn-proponer" disabled>Proponer co-contratación</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="btn-retirar" hidden>Retirar</button>
+            </div>
+          </div>
+          <div class="card" style="box-shadow:none">
+            <h3 style="font-size:1rem">Empresas que comparten a esta persona</h3>
+            <ul class="cohire" id="det-empresas"></ul>
+            <p class="small" id="det-total" style="margin:.6rem 0 0"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="callout small" style="margin-bottom:3rem">
+      <strong>Prototipo:</strong> los perfiles y las empresas “Café Puerto”, “Ferretería El Tabo” y “EcoLitoral” son ficticios. Valor hora y costos son supuestos. Las propuestas se guardan solo en este navegador. El modelo legal y de pago de una jornada compartida está por validar.
+      <button class="btn btn-ghost btn-sm" type="button" id="btn-reiniciar" style="margin-left:.4rem">Reiniciar ejemplo</button>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div><strong style="color:#fff">Impulso Pyme</strong>: Hackatón Samsung Innovation Campus 2026</div>
+      <div><a href="joven.html">¿Eres joven y buscas trabajo?</a></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/sim.js"></script>
+  <script src="assets/js/talento-data.js"></script>
+  <script src="assets/js/talento.js"></script>
+</body>
+</html>

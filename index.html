@@ -18,46 +18,32 @@
         <a href="#problema">Problema</a>
         <a href="#solucion">Solución</a>
         <a href="#caso">Caso demo</a>
-        <a href="#equipo">Equipo</a>
-        <a class="btn btn-primary btn-sm" href="demo.html">Probar demo</a>
+        <a href="talento.html">Talento compartido</a>
+        <a class="btn btn-primary btn-sm" href="empresa.html">Soy pyme</a>
       </nav>
     </div>
   </header>
 
   <main id="contenido">
-    <!-- HERO -->
+    <!-- HERO: elegir rol -->
     <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Hackatón Samsung Innovation Campus 2026</span>
-          <h1>De las boletas de tu pyme a <em>tu primer contrato joven</em></h1>
-          <p class="lead">Impulso Pyme lee el historial de ventas de una pyme, detecta dónde se le escapan clientes y calcula si contratar a una persona joven se paga sola. Al final entrega el perfil del cargo y el aviso listo para publicar.</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="demo.html">Ver la demo interactiva →</a>
-            <a class="btn btn-ghost" href="#solucion">Cómo funciona</a>
-          </div>
-        </div>
-        <div class="grid grid-2" aria-label="Resultados del caso demo">
-          <div class="kpi">
-            <div class="label">Consultas digitales sin responder</div>
-            <div class="value bad" data-kpi="tasa_sin_respuesta_pct" data-fmt="pct">21,9%</div>
-            <div class="delta"><span class="tag tag-synth">Sintético</span></div>
-          </div>
-          <div class="kpi">
-            <div class="label">Encargo digital vs. boleta en mesón</div>
-            <div class="value" data-kpi="ticket_ratio" data-fmt="x">2,3x</div>
-            <div class="delta">más por venta</div>
-          </div>
-          <div class="kpi">
-            <div class="label">Boletas analizadas</div>
-            <div class="value" data-kpi="boletas_totales" data-fmt="int">105.855</div>
-            <div class="delta"><span class="tag tag-real">Ventas reales</span></div>
-          </div>
-          <div class="kpi">
-            <div class="label">Beneficio neto / mes en verano</div>
-            <div class="value ok" data-kpi="beneficio_moderado" data-fmt="clp">$388.993</div>
-            <div class="delta">escenario moderado</div>
-          </div>
+      <div class="container">
+        <span class="eyebrow">Hackatón Samsung Innovation Campus 2026</span>
+        <h1>Talento joven para tu pyme, <em>aunque no te alcance para un sueldo completo</em></h1>
+        <p class="lead">Analizamos las ventas de tu negocio, encontramos dónde pierdes clientes y te conectamos con jóvenes que trabajan de forma remota. Si una jornada completa es mucho, la compartes con otras pymes.</p>
+        <div class="role-grid">
+          <a class="role-card primary" href="empresa.html">
+            <span class="role-icon" aria-hidden="true">🏪</span>
+            <h2>Soy pyme, empresa o startup</h2>
+            <p>Analiza tus ventas, descubre qué talento joven necesitas y contrátalo solo por las horas que te sirven, compartiendo con otras pymes.</p>
+            <span class="role-go">Empezar con mi negocio →</span>
+          </a>
+          <a class="role-card" href="joven.html">
+            <span class="role-icon" aria-hidden="true">🎓</span>
+            <h2>Soy joven y busco trabajo <span class="tag tag-proto">Prototipo</span></h2>
+            <p>Publica tu perfil y tus horarios. Varias pymes toman tus horas y entre todas completan tu jornada, desde tu casa.</p>
+            <span class="role-go">Crear mi perfil →</span>
+          </a>
         </div>
       </div>
     </section>
@@ -93,9 +79,9 @@
     <section id="solucion" class="section-alt">
       <div class="container">
         <span class="eyebrow">La solución</span>
-        <h2>Cuatro pasos, a partir de un CSV de ventas</h2>
+        <h2>Cinco pasos, a partir de un CSV de ventas</h2>
         <p class="lead">La pyme sube sus boletas. Impulso Pyme hace el resto y explica cada número.</p>
-        <div class="grid grid-4 steps" style="margin-top:2rem">
+        <div class="grid grid-3 steps" style="margin-top:2rem">
           <article class="card step">
             <h3>Diagnóstico</h3>
             <p>Ventas por mes, por hora y por categoría. Cruza la saturación del mesón con las consultas que quedan sin respuesta.</p>
@@ -112,6 +98,10 @@
             <h3>Perfil y aviso</h3>
             <p>Cargo, habilidades, plan de 90 días y un aviso laboral listo para copiar, que no exige experiencia previa.</p>
           </article>
+          <article class="card step" style="border-color:var(--c-primary)">
+            <h3>Talento compartido</h3>
+            <p>¿Poco presupuesto y poco espacio? Toma solo las horas de tu horario peak y comparte a la persona joven con otras pymes. Trabajo remoto.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -122,6 +112,28 @@
         <span class="eyebrow">Caso demo</span>
         <h2>Panadería y Pastelería del Litoral Central</h2>
         <p class="lead">Una panadería de El Quisco y Algarrobo, donde en enero y febrero las ventas se duplican con la llegada de veraneantes.</p>
+        <div class="grid grid-4" style="margin-top:2rem" aria-label="Resultados del caso demo">
+          <div class="kpi">
+            <div class="label">Consultas digitales sin responder</div>
+            <div class="value bad" data-kpi="tasa_sin_respuesta_pct" data-fmt="pct">21,9%</div>
+            <div class="delta"><span class="tag tag-synth">Sintético</span></div>
+          </div>
+          <div class="kpi">
+            <div class="label">Encargo digital vs. boleta en mesón</div>
+            <div class="value" data-kpi="ticket_ratio" data-fmt="x">2,3x</div>
+            <div class="delta">más por venta</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Boletas analizadas</div>
+            <div class="value" data-kpi="boletas_totales" data-fmt="int">105.855</div>
+            <div class="delta"><span class="tag tag-real">Ventas reales</span></div>
+          </div>
+          <div class="kpi">
+            <div class="label">Beneficio neto / mes en verano</div>
+            <div class="value ok" data-kpi="beneficio_moderado" data-fmt="clp">$388.993</div>
+            <div class="delta">escenario moderado</div>
+          </div>
+        </div>
 
         <div class="grid grid-2" style="margin-top:2rem">
           <div class="callout bad">
@@ -136,7 +148,10 @@
         <p class="small muted" style="margin-top:1.5rem">
           <strong>Transparencia de datos:</strong> las ventas son 105.855 boletas reales de una panadería francesa (dataset público de Kaggle), con fechas y precios adaptados a Chile. Las consultas, los pedidos y los clientes son <strong>sintéticos</strong>. Los costos y márgenes son <strong>supuestos</strong> que se pueden ajustar en la demo.
         </p>
-        <a class="btn btn-primary" href="demo.html">Explorar el caso completo →</a>
+        <div class="toolbar">
+          <a class="btn btn-primary" href="empresa.html">Probar con pizzería, panadería o tienda de regalos →</a>
+          <a class="btn btn-ghost" href="talento.html">Ver talento compartido</a>
+        </div>
       </div>
     </section>
 
