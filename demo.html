@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Demo | Impulso Pyme</title>
   <meta name="description" content="Demo interactiva de Impulso Pyme: diagnóstico, predicción, simulador económico y perfil juvenil recomendado para una panadería del Litoral Central.">
-  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
@@ -13,32 +14,37 @@
 
   <header class="site-header">
     <div class="container">
-      <a class="brand" href="./"><img src="assets/img/logo.svg" alt=""> Impulso Pyme</a>
+      <a class="brand" href="./" aria-label="Impulso Pyme, inicio"><img src="assets/img/logo-impulso.png" alt="Impulso Pyme · Solución Tech" width="92" height="56"></a>
       <nav class="nav" aria-label="Principal">
-        <a href="./">Inicio</a>
-        <a href="empresa.html">Cambiar negocio</a>
-        <a class="btn btn-primary btn-sm" href="talento.html" data-talento-link>Talento compartido →</a>
+        <a href="empresa.html" aria-current="page">Pymes</a>
+        <a href="talento.html">Talento compartido</a>
+        <a href="joven.html">Jóvenes</a>
       </nav>
     </div>
   </header>
 
-  <main id="contenido" class="container">
-    <div class="demo-head">
-      <span class="eyebrow">Demo interactiva</span>
-      <div class="dataset-bar" role="group" aria-label="Seleccionar dataset de ejemplo">
-        <span class="dataset-bar-label">Datasets:</span>
-        <button class="ds-btn" type="button" data-dataset="panaderia" aria-pressed="true">🥐 1. Panadería</button>
-        <button class="ds-btn" type="button" data-dataset="pizzeria" aria-pressed="false">🍕 2. Pizzería</button>
-        <button class="ds-btn" type="button" data-dataset="tienda_regalos" aria-pressed="false">🎁 3. Tienda de Regalos</button>
-      </div>
-      <h1 id="demo-title" style="font-size:clamp(1.6rem,4vw,2.4rem)">Panadería y Pastelería del Litoral Central</h1>
+  <main id="contenido">
+    <div class="page-head">
+      <div class="container">
+      <span class="eyebrow">Análisis del negocio</span>
+      <h1 id="demo-title">Panadería y Pastelería del Litoral Central</h1>
       <p class="muted small" id="demo-meta">
         <span class="tag tag-real">Ventas reales</span> 105.855 boletas (jun 2025 – 13 dic 2026), de un dataset público adaptado a Chile.
         <span class="tag tag-synth">Sintético</span> consultas, pedidos y clientes.
         Los costos y márgenes son supuestos que puedes ajustar en el paso 3.
       </p>
-      <noscript><div class="callout bad">Esta demo necesita JavaScript.</div></noscript>
+      <div class="dataset-bar" role="group" aria-label="Cambiar de negocio">
+        <span class="dataset-bar-label">Negocio</span>
+        <div class="segmented">
+          <button class="ds-btn" type="button" data-dataset="panaderia" aria-pressed="true">Panadería</button>
+          <button class="ds-btn" type="button" data-dataset="pizzeria" aria-pressed="false">Pizzería</button>
+          <button class="ds-btn" type="button" data-dataset="tienda_regalos" aria-pressed="false">Tienda de regalos</button>
+        </div>
+      </div>
+      <noscript><div class="callout bad">Esta página necesita JavaScript.</div></noscript>
     </div>
+    </div>
+    <div class="container">
 
     <div class="tabs" role="tablist" aria-label="Pasos">
       <button class="tab" role="tab" id="tab-diag" aria-controls="p-diag" aria-selected="true">1. Diagnóstico</button>
@@ -53,12 +59,12 @@
       <div class="grid grid-2">
         <div class="card chart-card">
           <h3>Ventas mensuales <span class="tag tag-real" id="tag-ventas-csv">ventas.csv</span></h3>
-          <div class="legend"><span style="--sw:#1d4ed8">Mes normal</span><span style="--sw:#f59e0b">Verano (ene–feb)</span></div>
+          <div class="legend"><span style="--sw:#032a5f">Mes normal</span><span style="--sw:#00a9f4">Verano (ene–feb)</span></div>
           <div id="ch-mensual"></div>
         </div>
         <div class="card chart-card">
           <h3>Cuello de botella por hora</h3>
-          <div class="legend"><span style="--sw:#94a3b8">Boletas en mesón / día (real)</span><span style="--sw:#b91c1c">% consultas sin respuesta (sintético)</span></div>
+          <div class="legend"><span style="--sw:#b9c2cf">Boletas en mesón / día (real)</span><span style="--sw:#c0392b">% consultas sin respuesta (sintético)</span></div>
           <div id="ch-hora"></div>
         </div>
       </div>
@@ -84,7 +90,7 @@
       <div class="card chart-card">
         <h3 id="pred-title">Pronóstico estacional</h3>
         <p class="small muted">Proyección hecha con el historial hasta diciembre de 2026. <code>ventas_futuro.csv</code> se reserva para medir el error y no se muestra.</p>
-        <div class="legend"><span style="--sw:#0f172a">Histórico</span><span style="--sw:#94a3b8">Pronóstico base</span><span style="--sw:#15803d">Pronóstico + captura digital con talento joven</span></div>
+        <div class="legend"><span style="--sw:#032a5f">Histórico</span><span style="--sw:#9aa5b4">Pronóstico base</span><span style="--sw:#2251ff">Pronóstico + captura digital con talento joven</span></div>
         <div id="ch-pred"></div>
       </div>
       <h3>Oportunidades cuantificadas</h3>
@@ -121,7 +127,7 @@
       <div class="grid grid-3" id="escenarios"></div>
       <div class="card chart-card">
         <h3>Costo neto vs. retorno mensual por escenario</h3>
-        <div class="legend"><span style="--sw:#ef4444">Costo neto de contratar</span><span style="--sw:#10b981">Retorno de margen generado</span></div>
+        <div class="legend"><span style="--sw:#9aa5b4">Costo neto de contratar</span><span style="--sw:#2251ff">Retorno de margen generado</span></div>
         <div id="ch-sim"></div>
       </div>
       <div class="callout" id="veredicto" aria-live="polite"></div>
@@ -156,19 +162,25 @@
       </div>
       <div class="cta-share">
         <div>
-          <span class="eyebrow">Nuevo · Talento compartido</span>
+          <span class="eyebrow">Talento compartido</span>
           <h3>¿Un sueldo completo es mucho para tu pyme?</h3>
           <p class="muted" style="margin:0">Contrata solo las horas que necesitas en tu horario peak y comparte a la misma persona joven con otras pymes que necesitan otros horarios. Trabajo 100% remoto.</p>
         </div>
-        <a class="btn btn-primary" href="talento.html" data-talento-link>Ver perfiles para compartir →</a>
+        <a class="btn btn-primary" href="talento.html" data-talento-link>Ver perfiles disponibles →</a>
       </div>
     </section>
+  </div>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <div><strong style="color:#fff">Impulso Pyme</strong>: Hackatón Samsung Innovation Campus 2026</div>
-      <div>Versión web estática de la app Streamlit (<code>app.py</code>). Datos exportados con <code>exportar_web.py</code>.</div>
+      <div><strong>Impulso Pyme</strong> · Solución Tech<br>Hackatón Samsung Innovation Campus 2026</div>
+      <div class="footer-links">
+        <a href="./">Inicio</a>
+        <a href="empresa.html">Pymes</a>
+        <a href="talento.html">Talento compartido</a>
+        <a href="joven.html">Jóvenes</a>
+      </div>
     </div>
   </footer>
 

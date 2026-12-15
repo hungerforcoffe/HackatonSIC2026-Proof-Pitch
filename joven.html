@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Soy joven, busco trabajo | Impulso Pyme</title>
   <meta name="description" content="Prototipo: crea tu perfil, marca tus horarios y trabaja de forma remota para varias pymes a la vez.">
-  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
@@ -13,21 +14,25 @@
 
   <header class="site-header">
     <div class="container">
-      <a class="brand" href="./"><img src="assets/img/logo.svg" alt=""> Impulso Pyme</a>
+      <a class="brand" href="./" aria-label="Impulso Pyme, inicio"><img src="assets/img/logo-impulso.png" alt="Impulso Pyme · Solución Tech" width="92" height="56"></a>
       <nav class="nav" aria-label="Principal">
-        <a href="./">Inicio</a>
-        <a class="btn btn-ghost btn-sm" href="empresa.html">Soy pyme</a>
+        <a href="empresa.html">Pymes</a>
+        <a href="talento.html">Talento compartido</a>
+        <a href="joven.html" aria-current="page">Jóvenes</a>
       </nav>
     </div>
   </header>
 
-  <main id="contenido" class="container" style="padding-bottom:4rem">
-    <div class="demo-head">
+  <main id="contenido">
+    <div class="page-head">
+      <div class="container">
       <span class="eyebrow">Soy joven · busco trabajo</span>
-      <h1 style="font-size:clamp(1.6rem,4vw,2.4rem)">Arma una jornada completa trabajando para varias pymes</h1>
+      <h1>Arma una jornada completa trabajando para varias pymes</h1>
       <p class="lead" style="font-size:1.05rem">Publica tu perfil y tus horarios. Cada pyme toma las horas que necesita y entre todas completan tu sueldo. Todo remoto y sin pedir años de experiencia.</p>
       <p class="proto-banner"><strong>Prototipo visual:</strong> esta sección todavía no guarda ni envía datos. Sirve para mostrar cómo se vería la experiencia del joven.</p>
     </div>
+    </div>
+    <div class="container" style="padding-bottom:4rem">
 
     <div class="detail-grid">
       <form class="card" id="form" novalidate>
@@ -85,14 +90,20 @@
         </div>
       </aside>
     </div>
+  </div>
   </main>
 
   <div class="toast" id="toast" role="status" hidden></div>
 
   <footer class="site-footer">
     <div class="container">
-      <div><strong style="color:#fff">Impulso Pyme</strong>: Hackatón Samsung Innovation Campus 2026</div>
-      <div><a href="talento.html">Ver cómo las pymes comparten talento</a></div>
+      <div><strong>Impulso Pyme</strong> · Solución Tech<br>Hackatón Samsung Innovation Campus 2026</div>
+      <div class="footer-links">
+        <a href="./">Inicio</a>
+        <a href="empresa.html">Pymes</a>
+        <a href="talento.html">Talento compartido</a>
+        <a href="joven.html">Jóvenes</a>
+      </div>
     </div>
   </footer>
 

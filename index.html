@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Impulso Pyme | Datos de ventas que se convierten en empleo joven</title>
-  <meta name="description" content="Impulso Pyme analiza las ventas de una pyme, encuentra dónde pierde dinero y le muestra si contratar a una persona joven se paga sola. Proyecto Hackatón Samsung Innovation Campus 2026.">
-  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <title>Impulso Pyme | Talento joven para pymes, con datos</title>
+  <meta name="description" content="Impulso Pyme analiza las ventas de una pyme, encuentra dónde pierde clientes y le muestra si contratar a una persona joven se paga sola, incluso compartiendo su jornada con otras pymes. Hackatón Samsung Innovation Campus 2026.">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
@@ -13,36 +14,44 @@
 
   <header class="site-header">
     <div class="container">
-      <a class="brand" href="./"><img src="assets/img/logo.svg" alt=""> Impulso Pyme</a>
+      <a class="brand" href="./" aria-label="Impulso Pyme, inicio"><img src="assets/img/logo-impulso.png" alt="Impulso Pyme · Solución Tech" width="92" height="56"></a>
       <nav class="nav" aria-label="Principal">
-        <a href="#problema">Problema</a>
-        <a href="#solucion">Solución</a>
-        <a href="#caso">Caso demo</a>
+        <a href="empresa.html">Pymes</a>
         <a href="talento.html">Talento compartido</a>
-        <a class="btn btn-primary btn-sm" href="empresa.html">Soy pyme</a>
+        <a href="joven.html">Jóvenes</a>
       </nav>
     </div>
   </header>
 
   <main id="contenido">
-    <!-- HERO: elegir rol -->
+    <!-- HERO -->
     <section class="hero">
       <div class="container">
-        <span class="eyebrow">Hackatón Samsung Innovation Campus 2026</span>
-        <h1>Talento joven para tu pyme, <em>aunque no te alcance para un sueldo completo</em></h1>
-        <p class="lead">Analizamos las ventas de tu negocio, encontramos dónde pierdes clientes y te conectamos con jóvenes que trabajan de forma remota. Si una jornada completa es mucho, la compartes con otras pymes.</p>
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">Hackatón Samsung Innovation Campus 2026</span>
+            <h1>Talento joven para tu pyme, <em>aunque no te alcance para un sueldo completo</em></h1>
+            <p class="lead">Analizamos las ventas de tu negocio, encontramos dónde pierdes clientes y te conectamos con jóvenes que trabajan de forma remota. Si una jornada completa es mucho, la compartes con otras pymes.</p>
+          </div>
+          <div class="hero-stats" aria-label="Datos analizados">
+            <div><div class="num" data-kpi="negocios" data-fmt="int">3</div><div class="cap">negocios analizados</div></div>
+            <div><div class="num" data-kpi="boletas_todas" data-fmt="int">132.413</div><div class="cap">boletas procesadas</div></div>
+            <div><div class="num" data-kpi="tasa_sin_respuesta_pct" data-fmt="pct">21,9%</div><div class="cap">consultas sin respuesta en la panadería</div></div>
+          </div>
+        </div>
+
         <div class="role-grid">
-          <a class="role-card primary" href="empresa.html">
-            <span class="role-icon" aria-hidden="true">🏪</span>
-            <h2>Soy pyme, empresa o startup</h2>
-            <p>Analiza tus ventas, descubre qué talento joven necesitas y contrátalo solo por las horas que te sirven, compartiendo con otras pymes.</p>
-            <span class="role-go">Empezar con mi negocio →</span>
+          <a class="role-card" href="empresa.html">
+            <span class="role-kicker">Para pymes, empresas y startups</span>
+            <h2>Analizar mi negocio y contratar talento</h2>
+            <p>Descubre dónde pierdes ventas, qué perfil joven lo resuelve y cuánto te conviene pagar, solo por las horas que necesitas.</p>
+            <span class="btn btn-primary role-go">Empezar con mi negocio →</span>
           </a>
           <a class="role-card" href="joven.html">
-            <span class="role-icon" aria-hidden="true">🎓</span>
-            <h2>Soy joven y busco trabajo <span class="tag tag-proto">Prototipo</span></h2>
-            <p>Publica tu perfil y tus horarios. Varias pymes toman tus horas y entre todas completan tu jornada, desde tu casa.</p>
-            <span class="role-go">Crear mi perfil →</span>
+            <span class="role-kicker">Para jóvenes <span class="tag tag-proto">Prototipo</span></span>
+            <h2>Busco trabajo remoto</h2>
+            <p>Publica tu perfil y tus horarios. Varias pymes toman tus horas y entre todas completan tu jornada.</p>
+            <span class="btn btn-ghost role-go" style="color:#fff;border-color:#fff">Crear mi perfil →</span>
           </a>
         </div>
       </div>
@@ -51,22 +60,24 @@
     <!-- PROBLEMA -->
     <section id="problema">
       <div class="container">
-        <span class="eyebrow">El problema</span>
-        <h2>La pyme no da abasto y la persona joven no consigue su primer trabajo</h2>
-        <p class="lead">Las dos cosas pasan al mismo tiempo, pero nadie las conecta con números.</p>
-        <div class="grid grid-3" style="margin-top:2rem">
-          <article class="card">
-            <div class="icon" aria-hidden="true">🏪</div>
-            <h3>Hora punta = ventas perdidas</h3>
+        <div class="section-head">
+          <span class="eyebrow">El problema</span>
+          <h2>La pyme no da abasto y la persona joven no consigue su primer trabajo</h2>
+          <p class="lead">Las dos cosas pasan al mismo tiempo, pero nadie las conecta con números.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="col">
+            <span class="n">01</span>
+            <h3>La hora punta es venta perdida</h3>
             <p>Entre 10:00 y 13:00 el mesón está lleno y nadie contesta WhatsApp ni Instagram. Los encargos, que valen más del doble que una boleta, se pierden.</p>
           </article>
-          <article class="card">
-            <div class="icon" aria-hidden="true">📉</div>
+          <article class="col">
+            <span class="n">02</span>
             <h3>Contratar se siente como un gasto</h3>
             <p>Sin ver cuánto vende de más ni cuánto recupera, para el dueño de una pyme una persona nueva es solo un sueldo más.</p>
           </article>
-          <article class="card">
-            <div class="icon" aria-hidden="true">🎓</div>
+          <article class="col">
+            <span class="n">03</span>
             <h3>Jóvenes sin primera oportunidad</h3>
             <p>Los avisos piden experiencia previa y casi nunca describen tareas concretas que una persona joven, nativa digital, ya domina.</p>
             <!-- TODO: reemplazar por una cifra de desempleo juvenil con su fuente (INE u otra) -->
@@ -78,48 +89,37 @@
     <!-- SOLUCIÓN -->
     <section id="solucion" class="section-alt">
       <div class="container">
-        <span class="eyebrow">La solución</span>
-        <h2>Cinco pasos, a partir de un CSV de ventas</h2>
-        <p class="lead">La pyme sube sus boletas. Impulso Pyme hace el resto y explica cada número.</p>
-        <div class="grid grid-3 steps" style="margin-top:2rem">
-          <article class="card step">
-            <h3>Diagnóstico</h3>
-            <p>Ventas por mes, por hora y por categoría. Cruza la saturación del mesón con las consultas que quedan sin respuesta.</p>
-          </article>
-          <article class="card step">
-            <h3>Predicción</h3>
-            <p>Pronóstico estacional de los próximos meses y oportunidades cuantificadas en pesos por mes.</p>
-          </article>
-          <article class="card step">
-            <h3>Simulación</h3>
-            <p>Costo de contratar (con Subsidio Empleo Joven) contra el margen recuperado, en tres escenarios: ROI y payback.</p>
-          </article>
-          <article class="card step">
-            <h3>Perfil y aviso</h3>
-            <p>Cargo, habilidades, plan de 90 días y un aviso laboral listo para copiar, que no exige experiencia previa.</p>
-          </article>
-          <article class="card step" style="border-color:var(--c-primary)">
-            <h3>Talento compartido</h3>
-            <p>¿Poco presupuesto y poco espacio? Toma solo las horas de tu horario peak y comparte a la persona joven con otras pymes. Trabajo remoto.</p>
-          </article>
+        <div class="section-head">
+          <span class="eyebrow">La solución</span>
+          <h2>De las boletas de venta a una contratación que se paga sola</h2>
+          <p class="lead">La pyme sube sus boletas. Impulso Pyme hace el resto y explica cada número.</p>
+        </div>
+        <div class="grid grid-5">
+          <article class="col"><span class="n">01</span><h3>Diagnóstico</h3><p>Ventas por mes, por hora y por categoría, cruzadas con las consultas que quedan sin respuesta.</p></article>
+          <article class="col"><span class="n">02</span><h3>Predicción</h3><p>Pronóstico estacional y oportunidades cuantificadas en pesos por mes.</p></article>
+          <article class="col"><span class="n">03</span><h3>Simulación</h3><p>Costo de contratar, con Subsidio Empleo Joven, contra el margen recuperado: ROI y payback en tres escenarios.</p></article>
+          <article class="col"><span class="n">04</span><h3>Perfil y aviso</h3><p>Cargo, habilidades, plan de 90 días y un aviso laboral listo para publicar, sin exigir experiencia previa.</p></article>
+          <article class="col highlight"><span class="n">05</span><h3>Talento compartido</h3><p>Toma solo las horas de tu horario crítico y comparte a la persona joven con otras pymes. Trabajo remoto.</p></article>
         </div>
       </div>
     </section>
 
-    <!-- CASO DEMO -->
+    <!-- CASO -->
     <section id="caso">
       <div class="container">
-        <span class="eyebrow">Caso demo</span>
-        <h2>Panadería y Pastelería del Litoral Central</h2>
-        <p class="lead">Una panadería de El Quisco y Algarrobo, donde en enero y febrero las ventas se duplican con la llegada de veraneantes.</p>
-        <div class="grid grid-4" style="margin-top:2rem" aria-label="Resultados del caso demo">
+        <div class="section-head">
+          <span class="eyebrow">Caso de ejemplo</span>
+          <h2>Panadería y Pastelería del Litoral Central</h2>
+          <p class="lead">Una panadería de El Quisco y Algarrobo, donde en enero y febrero las ventas se duplican con la llegada de veraneantes.</p>
+        </div>
+        <div class="grid grid-4" aria-label="Resultados del caso">
           <div class="kpi">
-            <div class="label">Consultas digitales sin responder</div>
+            <div class="label">Consultas sin responder</div>
             <div class="value bad" data-kpi="tasa_sin_respuesta_pct" data-fmt="pct">21,9%</div>
             <div class="delta"><span class="tag tag-synth">Sintético</span></div>
           </div>
           <div class="kpi">
-            <div class="label">Encargo digital vs. boleta en mesón</div>
+            <div class="label">Encargo digital vs. mesón</div>
             <div class="value" data-kpi="ticket_ratio" data-fmt="x">2,3x</div>
             <div class="delta">más por venta</div>
           </div>
@@ -129,43 +129,42 @@
             <div class="delta"><span class="tag tag-real">Ventas reales</span></div>
           </div>
           <div class="kpi">
-            <div class="label">Beneficio neto / mes en verano</div>
+            <div class="label">Beneficio neto / mes</div>
             <div class="value ok" data-kpi="beneficio_moderado" data-fmt="clp">$388.993</div>
-            <div class="delta">escenario moderado</div>
+            <div class="delta">verano, escenario moderado</div>
           </div>
         </div>
 
-        <div class="grid grid-2" style="margin-top:2rem">
+        <div class="grid grid-2" style="margin-top:1.5rem">
           <div class="callout bad">
-            <strong>Cuello de botella:</strong> <span data-text="cuello_botella">Atención digital (WhatsApp/Instagram) en el peak de mesón, 10:00–13:00</span>.
-            Responder en 15 minutos o menos convierte el <strong data-kpi="conversion_rapida_pct" data-fmt="pct">43,2%</strong> de las consultas. Con más de 4 horas de demora, solo el <strong data-kpi="conversion_lenta_pct" data-fmt="pct">14,2%</strong>.
+            <strong>Cuello de botella.</strong> Atención digital (WhatsApp e Instagram) en el peak del mesón, 10:00–13:00.
+            Responder en 15 minutos o menos convierte el <strong data-kpi="conversion_rapida_pct" data-fmt="pct">43,2%</strong> de las consultas; con más de 4 horas de demora, solo el <strong data-kpi="conversion_lenta_pct" data-fmt="pct">14,2%</strong>.
           </div>
           <div class="callout ok">
-            <strong>Recomendación:</strong> contratar a un/a <em>Asistente Junior de Ventas Digitales y Gestión de Encargos</em> para la temporada alta. En el escenario moderado deja <strong data-kpi="beneficio_moderado" data-fmt="clp">$388.993</strong> de beneficio neto al mes (ROI <span data-kpi="roi_moderado" data-fmt="pct">67,3%</span>).
+            <strong>Recomendación.</strong> Contratar a un/a Asistente Junior de Ventas Digitales y Gestión de Encargos para la temporada alta. En el escenario moderado deja <strong data-kpi="beneficio_moderado" data-fmt="clp">$388.993</strong> de beneficio neto al mes (ROI <span data-kpi="roi_moderado" data-fmt="pct">67,3%</span>).
           </div>
         </div>
 
-        <p class="small muted" style="margin-top:1.5rem">
-          <strong>Transparencia de datos:</strong> las ventas son 105.855 boletas reales de una panadería francesa (dataset público de Kaggle), con fechas y precios adaptados a Chile. Las consultas, los pedidos y los clientes son <strong>sintéticos</strong>. Los costos y márgenes son <strong>supuestos</strong> que se pueden ajustar en la demo.
+        <p class="small muted" style="margin:1.5rem 0">
+          <strong>Transparencia de datos:</strong> las ventas son boletas reales de datasets públicos, con fechas y precios adaptados a Chile. Las consultas, los pedidos y los clientes son <strong>sintéticos</strong>. Los costos y márgenes son <strong>supuestos</strong> que se pueden ajustar en el análisis.
         </p>
-        <div class="toolbar">
-          <a class="btn btn-primary" href="empresa.html">Probar con pizzería, panadería o tienda de regalos →</a>
-          <a class="btn btn-ghost" href="talento.html">Ver talento compartido</a>
-        </div>
+        <a class="link-arrow" href="empresa.html">Ver el análisis de los tres negocios →</a>
       </div>
     </section>
 
     <!-- EQUIPO -->
     <section id="equipo" class="section-alt">
       <div class="container">
-        <span class="eyebrow">Equipo</span>
-        <h2>Quiénes somos</h2>
+        <div class="section-head">
+          <span class="eyebrow">Equipo</span>
+          <h2>Quiénes somos</h2>
+        </div>
         <!-- TODO: reemplazar nombres, roles e iniciales por los del equipo -->
-        <div class="grid grid-4" style="margin-top:2rem">
-          <article class="card member"><div class="avatar" aria-hidden="true">N1</div><h3>Nombre Apellido</h3><p class="muted small">Rol en el equipo</p></article>
-          <article class="card member"><div class="avatar" aria-hidden="true">N2</div><h3>Nombre Apellido</h3><p class="muted small">Rol en el equipo</p></article>
-          <article class="card member"><div class="avatar" aria-hidden="true">N3</div><h3>Nombre Apellido</h3><p class="muted small">Rol en el equipo</p></article>
-          <article class="card member"><div class="avatar" aria-hidden="true">N4</div><h3>Nombre Apellido</h3><p class="muted small">Rol en el equipo</p></article>
+        <div class="grid grid-4">
+          <article class="col member"><div class="avatar" aria-hidden="true">N1</div><h3>Nombre Apellido</h3><p class="small">Rol en el equipo</p></article>
+          <article class="col member"><div class="avatar" aria-hidden="true">N2</div><h3>Nombre Apellido</h3><p class="small">Rol en el equipo</p></article>
+          <article class="col member"><div class="avatar" aria-hidden="true">N3</div><h3>Nombre Apellido</h3><p class="small">Rol en el equipo</p></article>
+          <article class="col member"><div class="avatar" aria-hidden="true">N4</div><h3>Nombre Apellido</h3><p class="small">Rol en el equipo</p></article>
         </div>
       </div>
     </section>
@@ -174,13 +173,16 @@
   <footer class="site-footer">
     <div class="container">
       <div>
-        <strong style="color:#fff">Impulso Pyme</strong><br>
+        <strong>Impulso Pyme</strong> · Solución Tech<br>
         Hackatón Samsung Innovation Campus 2026: empleabilidad joven y apoyo a pymes.
       </div>
-      <div>
+      <div class="footer-links">
+        <a href="empresa.html">Pymes</a>
+        <a href="talento.html">Talento compartido</a>
+        <a href="joven.html">Jóvenes</a>
         <!-- TODO: reemplazar por el correo de contacto del equipo -->
-        Contacto: <a href="mailto:correo@ejemplo.com">correo@ejemplo.com</a><br>
-        <a href="https://github.com/hungerforcoffe/HackatonSIC2026-Proof-Pitch">Código en GitHub</a>
+        <a href="mailto:correo@ejemplo.com">Contacto</a>
+        <a href="https://github.com/hungerforcoffe/HackatonSIC2026-Proof-Pitch">GitHub</a>
       </div>
     </div>
   </footer>
@@ -190,13 +192,18 @@
   <script>
     // Rellena las cifras con los datos exportados (si data.js no carga, quedan los valores escritos arriba).
     (function () {
-      var D = window.IMPULSO_DATA, S = window.ImpulsoSim;
+      var D = window.IMPULSO_DATA, ALL = window.IMPULSO_DATASETS || {}, S = window.ImpulsoSim;
       if (!D || !S) return;
       var k = Object.assign({}, D.kpis);
       k.ticket_ratio = k.ticket_digital_clp / k.ticket_meson_clp;
       var mod = S.simulate(D.simulador, S.DEFAULTS).escenarios.moderado;
       k.beneficio_moderado = mod.beneficio_neto_clp;
       k.roi_moderado = mod.roi_pct;
+      var keys = Object.keys(ALL);
+      if (keys.length) {
+        k.negocios = keys.length;
+        k.boletas_todas = keys.reduce(function (a, key) { return a + ALL[key].kpis.boletas_totales; }, 0);
+      }
       document.querySelectorAll("[data-kpi]").forEach(function (el) {
         var v = k[el.dataset.kpi];
         if (v != null) el.textContent = S.fmt(v, el.dataset.fmt);
