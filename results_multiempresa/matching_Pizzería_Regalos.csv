@@ -1,0 +1,8 @@
+day,start_a,start_b,covered_a,covered_b,empresa_a,empresa_b
+0,11.0,14.0,0.8431372549019608,0.5294117647058824,Pizzería,Regalos
+1,,12.0,0.0,0.607843137254902,Pizzería,Regalos
+2,,12.0,0.0,0.6666666666666667,Pizzería,Regalos
+3,17.0,12.0,0.803921568627451,0.803921568627451,Pizzería,Regalos
+4,18.0,,1.4705882352941175,0.0,Pizzería,Regalos
+5,18.0,,1.1372549019607843,0.0,Pizzería,Regalos
+6,,,0.0,0.0,Pizzería,Regalos

@@ -1,0 +1,8 @@
+day,start_a,start_b,covered_a,covered_b,empresa_a,empresa_b
+0,10.0,14.0,1.4509803921568627,0.5294117647058824,Panadería,Regalos
+1,,12.0,0.0,0.607843137254902,Panadería,Regalos
+2,,12.0,0.0,0.6666666666666667,Panadería,Regalos
+3,10.0,13.0,1.4705882352941175,0.7647058823529412,Panadería,Regalos
+4,,,0.0,0.0,Panadería,Regalos
+5,10.0,,1.6470588235294117,0.0,Panadería,Regalos
+6,9.0,,2.764705882352941,0.0,Panadería,Regalos

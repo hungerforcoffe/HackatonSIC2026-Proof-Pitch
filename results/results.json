@@ -1,0 +1,15 @@
+{
+    "sales": 31083050.0,
+    "transactions": 7207,
+    "orders": 89,
+    "inquiries": 464,
+    "answered_inquiries": 332,
+    "unanswered_inquiries": 132,
+    "converted_inquiries": 97,
+    "average_ticket": 4312.89718329402,
+    "average_order_ticket": 8393.8202247191,
+    "conversion_rate": 0.2921686746987952,
+    "unanswered_rate": 0.28448275862068967,
+    "sales_growth": 0.25452237577088255,
+    "avg_response_time": 287.2921686746988
+}
