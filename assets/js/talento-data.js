@@ -19,12 +19,12 @@ window.TALENTO = (function () {
   // Empresas: las 3 del análisis (demo.html) + otras ficticias que ya participan.
   // peak = bloques del horario crítico que mostró el análisis de cada negocio.
   var EMPRESAS = {
-    panaderia: { nombre: "Panadería y Pastelería del Litoral Central", corto: "Panadería", emoji: "🥐", color: "#d97706", peak: [1, 2], necesita: ["whatsapp", "pedidos", "instagram"], demo: true },
-    pizzeria: { nombre: "Pizzería del Litoral Central", corto: "Pizzería", emoji: "🍕", color: "#dc2626", peak: [2, 5], necesita: ["whatsapp", "pedidos", "delivery"], demo: true },
-    tienda_regalos: { nombre: "Tienda de Regalos y Decoración", corto: "Tienda de Regalos", emoji: "🎁", color: "#7c3aed", peak: [2, 3], necesita: ["catalogo", "instagram", "ecommerce", "diseno"], demo: true },
-    cafe: { nombre: "Café Puerto Algarrobo", corto: "Café Puerto", emoji: "☕", color: "#0d9488" },
-    ferreteria: { nombre: "Ferretería El Tabo", corto: "Ferretería", emoji: "🔧", color: "#475569" },
-    ecolitoral: { nombre: "EcoLitoral (startup)", corto: "EcoLitoral", emoji: "🌱", color: "#db2777" }
+    panaderia: { nombre: "Panadería y Pastelería del Litoral Central", corto: "Panadería", sigla: "PA", color: "#b7791f", peak: [1, 2], necesita: ["whatsapp", "pedidos", "instagram"], demo: true },
+    pizzeria: { nombre: "Pizzería del Litoral Central", corto: "Pizzería", sigla: "PZ", color: "#c0392b", peak: [2, 5], necesita: ["whatsapp", "pedidos", "delivery"], demo: true },
+    tienda_regalos: { nombre: "Tienda de Regalos y Decoración", corto: "Tienda de Regalos", sigla: "TR", color: "#6b5bd6", peak: [2, 3], necesita: ["catalogo", "instagram", "ecommerce", "diseno"], demo: true },
+    cafe: { nombre: "Café Puerto Algarrobo", corto: "Café Puerto", sigla: "CP", color: "#0f7c80" },
+    ferreteria: { nombre: "Ferretería El Tabo", corto: "Ferretería", sigla: "FT", color: "#5c6674" },
+    ecolitoral: { nombre: "EcoLitoral (startup)", corto: "EcoLitoral", sigla: "EL", color: "#2e7d4f" }
   };
 
   // skills: [etiqueta visible, tag para cruzar con lo que necesita cada empresa].

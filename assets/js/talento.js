@@ -60,13 +60,13 @@
     tot.forEach(function (r) { var p = perfilPorId(r.perfil); h += horas(r.celdas); costo += costoMes(horas(r.celdas), p); });
     $("mi-empresa").innerHTML =
       '<div class="kpi"><div class="label">Tu horario crítico según el análisis</div><div class="value" style="font-size:1.25rem">' + esc(franja) +
-      '</div><div class="delta">Los bloques peak se marcan en <strong style="color:#b45309">ámbar</strong> en cada horario.</div></div>' +
+      '</div><div class="delta">Tus bloques de horario crítico se marcan en azul en cada horario.</div></div>' +
       '<div class="kpi"><div class="label">Horas que estás contratando</div><div class="value">' + h + ' h/sem</div><div class="delta">' +
       tot.length + (tot.length === 1 ? " persona joven" : " personas jóvenes") + '</div></div>' +
       '<div class="kpi"><div class="label">Tu costo mensual estimado</div><div class="value ok">' + clp(costo) + '</div><div class="delta">vs ' +
       clp(COSTO_COMPLETO) + ' de una jornada completa (simulador)</div></div>';
     $("link-analisis").href = "demo.html?dataset=" + encodeURIComponent(empresa);
-    $("link-analisis").textContent = E.emoji + " Ver análisis";
+    $("link-analisis").textContent = "Ver análisis de " + E.corto + " →";
     $("link-analisis").title = "Ver análisis de " + E.corto;
   }
 
@@ -79,7 +79,7 @@
       var usadas = reservasDe(p.id).reduce(function (a, r) { return a + horas(r.celdas); }, 0), quedan = Math.max(p.horasMax - usadas, 0);
       rs.forEach(function (r) {
         var E = T.EMPRESAS[r.empresa];
-        cards.push('<article class="card offer"><div class="who"><span class="dot" style="background:' + E.color + '"></span>' + esc(E.emoji + " " + E.nombre) + "</div>" +
+        cards.push('<article class="card offer"><div class="who"><span class="dot" style="background:' + E.color + '"></span>' + esc(E.nombre) + "</div>" +
           '<p class="small" style="margin:0">' + (r.estado === "confirmada" ? "Contrató" : "Propone contratar") + " a <strong>" + esc(p.nombre) + "</strong> " +
           horas(r.celdas) + " h/sem hasta <strong>" + mesLabel(r.hasta) + "</strong>.</p>" +
           '<p class="small muted" style="margin:0">' + (quedan > 0 ? "Quedan <strong>" + quedan + " h/sem</strong> para completar su jornada de " + p.horasMax + " h." : "Su jornada ya está completa.") + "</p>" +
@@ -107,14 +107,14 @@
     var orden = T.PERFILES.map(function (p) { return { p: p, a: afinidad(p) }; }).sort(function (x, y) { return y.a.score - x.a.score; });
     $("perfiles").innerHTML = orden.map(function (o, i) {
       var p = o.p, a = o.a;
-      var rec = i < 2 && a.skills > 0 ? '<span class="badge-rec">★ Recomendado para tu ' + esc(E.corto.toLowerCase()) + "</span>" : "";
+      var rec = i < 2 && a.skills > 0 ? '<span class="badge-rec">Recomendado para tu ' + esc(E.corto.toLowerCase()) + "</span>" : "";
       return '<article class="card profile-card' + (abierto === p.id ? " selected" : "") + '">' + rec +
         '<div class="profile-top"><div class="avatar" aria-hidden="true">' + iniciales(p.nombre) + "</div><div><h3>" + esc(p.nombre) + ", " + p.edad +
         '</h3><div class="small muted">' + esc(p.comuna) + " · 100% remoto</div></div></div>" +
         '<p class="small" style="margin:0">' + esc(p.estudio) + '</p><p class="small muted" style="margin:0">' + esc(p.bio) + "</p>" +
         '<div class="chips">' + p.skills.map(function (s) { return '<span class="chip' + (E.necesita.indexOf(s[1]) >= 0 ? " match" : "") + '">' + esc(s[0]) + "</span>"; }).join("") + "</div>" +
         barra(p) +
-        '<div class="small muted">' + a.peakLibres * T.HORAS_BLOQUE + " h libres en tu horario peak · " + clp(p.valorHora) + "/hora</div>" +
+        '<div class="small muted">' + a.peakLibres * T.HORAS_BLOQUE + " h libres en tu horario crítico · " + clp(p.valorHora) + "/hora</div>" +
         '<button class="btn ' + (miReserva(p.id) ? "btn-primary" : "btn-ghost") + ' btn-sm" type="button" data-abrir="' + p.id + '">' +
         (miReserva(p.id) ? "Ver mi propuesta" : "Ver horario y compartir") + "</button></article>";
     }).join("");
@@ -163,11 +163,11 @@
         } else if (occ[c]) {
           var O = T.EMPRESAS[occ[c].empresa];
           h += '<td><button class="slot taken" type="button" disabled style="background:' + O.color + (occ[c].estado === "propuesta" ? ";opacity:.6" : "") +
-            '" aria-label="' + lab + "tomado por " + esc(O.corto) + '" title="' + esc(O.nombre) + '">' + esc(O.emoji) + "</button></td>";
+            '" aria-label="' + lab + "tomado por " + esc(O.corto) + '" title="' + esc(O.nombre) + '">' + esc(O.sigla) + "</button></td>";
         } else {
           var sel = borrador.indexOf(c) >= 0;
           h += '<td><button class="slot ' + (sel ? "mine" : "free" + (peak ? " peak" : "")) + '" type="button" data-celda="' + c + '" aria-pressed="' + sel +
-            '" aria-label="' + lab + (sel ? "seleccionado por ti" : "libre" + (peak ? ", en tu horario peak" : "")) + '">' + (sel ? "Tú" : peak ? "peak" : "") + "</button></td>";
+            '" aria-label="' + lab + (sel ? "seleccionado por ti" : "libre" + (peak ? ", en tu horario peak" : "")) + '">' + (sel ? "TÚ" : peak ? "PEAK" : "") + "</button></td>";
         }
       });
       h += "</tr>";
@@ -177,15 +177,15 @@
     // Empresas que comparten a esta persona
     var lista = reservasDe(p.id).filter(function (r) { return r.empresa !== empresa; }).map(function (r) {
       var O = T.EMPRESAS[r.empresa];
-      return '<li><span class="dot" style="background:' + O.color + '"></span><span>' + esc(O.emoji + " " + O.corto) + '<br><span class="small muted">' +
+      return '<li><span class="dot" style="background:' + O.color + '"></span><span>' + esc(O.corto) + '<br><span class="small muted">' +
         (r.estado === "confirmada" ? "confirmada" : "propuesta") + " · hasta " + mesLabel(r.hasta) + '</span></span><span class="h">' + horas(r.celdas) + " h · " + clp(costoMes(horas(r.celdas), p)) + "</span></li>";
     });
-    lista.push('<li><span class="dot" style="background:var(--c-primary)"></span><span><strong>' + esc(E.emoji + " Tú (" + E.corto + ")") + '</strong><br><span class="small muted">' +
+    lista.push('<li><span class="dot" style="background:var(--c-primary)"></span><span><strong>' + esc("Tú (" + E.corto + ")") + '</strong><br><span class="small muted">' +
       (mine ? "propuesta enviada" : "sin enviar") + '</span></span><span class="h">' + miasH + " h · " + clp(costoMes(miasH, p)) + "</span></li>");
     var totalH = otrasH + miasH;
     $("det-empresas").innerHTML = lista.join("");
     $("det-total").innerHTML = "Sueldo total de " + esc(p.nombre.split(" ")[0]) + ": <strong>" + clp(costoMes(totalH, p)) + "/mes</strong> por " + totalH + " h/sem, pagado entre " +
-      (lista.length) + (lista.length === 1 ? " empresa" : " empresas") + ". " + (quedan > 0 ? "Quedan " + quedan + " h/sem para otras pymes." : "Jornada completa cubierta. 🎉");
+      (lista.length) + (lista.length === 1 ? " empresa" : " empresas") + ". " + (quedan > 0 ? "Quedan " + quedan + " h/sem para otras pymes." : "Jornada completa cubierta.");
 
     $("det-mias").textContent = miasH + " h/sem";
     $("det-costo").textContent = clp(costoMes(miasH, p));

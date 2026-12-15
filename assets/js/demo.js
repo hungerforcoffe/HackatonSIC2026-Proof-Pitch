@@ -13,7 +13,7 @@
   var clp = S.clp, fmt = S.fmt;
   var $ = function (id) { return document.getElementById(id); };
   var MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
-  var C = { blue: "#1d4ed8", amber: "#f59e0b", slate: "#94a3b8", ink: "#0f172a", red: "#b91c1c", green: "#15803d", sky: "#0ea5e9", redSoft: "#ef4444", greenSoft: "#10b981" };
+  var C = { blue: "#032a5f", amber: "#00a9f4", slate: "#b9c2cf", ink: "#032a5f", red: "#c0392b", green: "#0b7a4b", sky: "#032a5f", redSoft: "#9aa5b4", greenSoft: "#2251ff", proj: "#2251ff", base: "#9aa5b4" };
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function mesLabel(p) { return MESES[+p.slice(5, 7) - 1] + " " + p.slice(2, 4); }
@@ -79,7 +79,7 @@
     el.innerHTML = rows.map(function (r) {
       return '<div style="display:grid;grid-template-columns:minmax(90px,30%) 1fr 4rem;text-align:left;gap:.6rem;align-items:center;margin:.35rem 0;font-size:.9rem">' +
         "<span>" + esc(r.label) + "</span>" +
-        '<span style="background:#f1f5f9;border-radius:4px;height:14px"><span style="display:block;height:100%;border-radius:4px;width:' + (r.value / max * 100).toFixed(1) + "%;background:" + r.color + '"></span></span>' +
+        '<span style="background:#e8ebf0;height:10px"><span style="display:block;height:100%;width:' + (r.value / max * 100).toFixed(1) + "%;background:" + r.color + '"></span></span>' +
         '<strong style="font-variant-numeric:tabular-nums;text-align:right">' + esc(r.text) + "</strong></div>";
     }).join("");
   }
@@ -177,8 +177,8 @@
       labels: labels.map(mesLabel), maxLabels: 12, width: 1000, height: 340, yFmt: compact,
       lines: [
         { name: "Histórico", color: C.ink, values: at(hist, "ventas_clp"), fmt: clp },
-        { name: "Pronóstico base", color: C.slate, dash: true, width: 2, values: at(proj, "ventas_base_clp"), fmt: clp },
-        { name: "Con talento joven", color: C.green, values: at(proj, "ventas_con_mejora_clp"), fmt: clp }
+        { name: "Pronóstico base", color: C.base, dash: true, width: 2, values: at(proj, "ventas_base_clp"), fmt: clp },
+        { name: "Con talento joven", color: C.proj, values: at(proj, "ventas_con_mejora_clp"), fmt: clp }
       ]
     });
     $("oportunidades").innerHTML = P.oportunidades.map(function (op) {
@@ -216,7 +216,7 @@
     $("sim-costos").innerHTML =
       kpi("Costo empresa neto mensual", clp(r.costo_neto_mensual_clp), "costo " + clp(params.costo) + " menos subsidio") +
       kpi("Subsidio Empleo Joven estimado", clp(r.subsidio_estimado_clp), params.subsidio ? "Aplicado (15%, tope $115.000)" : "No aplicado");
-    var orden = [["pesimista", "🌧️ Pesimista"], ["moderado", "⚖️ Moderado"], ["optimista", "🚀 Optimista"]];
+    var orden = [["pesimista", "Escenario pesimista"], ["moderado", "Escenario moderado"], ["optimista", "Escenario optimista"]];
     $("escenarios").innerHTML = orden.map(function (o) {
       var e = E[o[0]], pos = e.beneficio_neto_clp > 0;
       return '<article class="card scenario"><h4>' + o[1] + '</h4><div class="kpi" style="box-shadow:none;padding:.7rem .9rem">' +
